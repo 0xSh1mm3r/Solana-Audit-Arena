@@ -1,0 +1,8 @@
+.anchor
+.vscode
+.claude
+/audit/poc/target
+/audit/poc/Cargo.lock
+/node_modules
+/target
+Cargo.lock
