@@ -1,0 +1,1929 @@
+{
+  "address": "79Ltf6NgMwa7pdyBqTuyHmmoeHJ5bRYZsBRuWfa4voHG",
+  "metadata": {
+    "name": "missionx_tokens",
+    "version": "0.1.0",
+    "spec": "0.1.0",
+    "description": "Created with Anchor"
+  },
+  "instructions": [
+    {
+      "name": "init",
+      "discriminator": [
+        220,
+        59,
+        207,
+        236,
+        108,
+        250,
+        47,
+        100
+      ],
+      "accounts": [
+        {
+          "name": "config",
+          "writable": true
+        },
+        {
+          "name": "owner",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "system_program"
+        }
+      ],
+      "args": [
+        {
+          "name": "is_enabled",
+          "type": "bool"
+        },
+        {
+          "name": "missionx_payout_min",
+          "type": "u64"
+        },
+        {
+          "name": "missionx_payout_max",
+          "type": "u64"
+        },
+        {
+          "name": "creation_fee",
+          "type": "u64"
+        },
+        {
+          "name": "fee_recipient",
+          "type": "pubkey"
+        },
+        {
+          "name": "token_program",
+          "type": "pubkey"
+        },
+        {
+          "name": "v0",
+          "type": "u64"
+        },
+        {
+          "name": "v1",
+          "type": "u64"
+        },
+        {
+          "name": "metadata_authority",
+          "type": {
+            "option": "pubkey"
+          }
+        },
+        {
+          "name": "executor",
+          "type": "pubkey"
+        },
+        {
+          "name": "ipns_root",
+          "type": {
+            "array": [
+              "u8",
+              65
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "set_options",
+      "discriminator": [
+        119,
+        75,
+        102,
+        176,
+        198,
+        10,
+        126,
+        94
+      ],
+      "accounts": [
+        {
+          "name": "owner",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config",
+          "writable": true
+        },
+        {
+          "name": "system_program"
+        }
+      ],
+      "args": [
+        {
+          "name": "owner",
+          "type": {
+            "option": "pubkey"
+          }
+        },
+        {
+          "name": "is_enabled",
+          "type": {
+            "option": "bool"
+          }
+        },
+        {
+          "name": "missionx_payout_min",
+          "type": {
+            "option": "u64"
+          }
+        },
+        {
+          "name": "missionx_payout_max",
+          "type": {
+            "option": "u64"
+          }
+        },
+        {
+          "name": "creation_fee",
+          "type": {
+            "option": "u64"
+          }
+        },
+        {
+          "name": "fee_recipient",
+          "type": {
+            "option": "pubkey"
+          }
+        },
+        {
+          "name": "token_program",
+          "type": {
+            "option": "pubkey"
+          }
+        },
+        {
+          "name": "v0",
+          "type": {
+            "option": "u64"
+          }
+        },
+        {
+          "name": "v1",
+          "type": {
+            "option": "u64"
+          }
+        },
+        {
+          "name": "token_player_payout",
+          "type": {
+            "option": "u64"
+          }
+        },
+        {
+          "name": "token_creator_payout",
+          "type": {
+            "option": "u64"
+          }
+        },
+        {
+          "name": "metadata_authority",
+          "type": {
+            "option": "pubkey"
+          }
+        },
+        {
+          "name": "migration_threshold",
+          "type": {
+            "option": "u64"
+          }
+        },
+        {
+          "name": "migration_fee",
+          "type": {
+            "option": "u64"
+          }
+        },
+        {
+          "name": "executor",
+          "type": {
+            "option": "pubkey"
+          }
+        },
+        {
+          "name": "ipns_root",
+          "type": {
+            "option": {
+              "array": [
+                "u8",
+                65
+              ]
+            }
+          }
+        },
+        {
+          "name": "fail_grace_period",
+          "type": {
+            "option": "u64"
+          }
+        },
+        {
+          "name": "fail_fee",
+          "type": {
+            "option": "u64"
+          }
+        },
+        {
+          "name": "trade_fee_bps",
+          "type": {
+            "option": "u64"
+          }
+        }
+      ]
+    },
+    {
+      "name": "update_moderator",
+      "discriminator": [
+        15,
+        66,
+        150,
+        135,
+        118,
+        57,
+        185,
+        6
+      ],
+      "accounts": [
+        {
+          "name": "owner",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "moderator"
+        },
+        {
+          "name": "config"
+        },
+        {
+          "name": "moderator_config",
+          "writable": true
+        },
+        {
+          "name": "system_program"
+        }
+      ],
+      "args": [
+        {
+          "name": "enable_moderator",
+          "type": "bool"
+        }
+      ]
+    },
+    {
+      "name": "create_missionx",
+      "discriminator": [
+        214,
+        106,
+        174,
+        28,
+        209,
+        254,
+        37,
+        177
+      ],
+      "accounts": [
+        {
+          "name": "user",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config"
+        },
+        {
+          "name": "missionx_state",
+          "writable": true
+        },
+        {
+          "name": "fee_recipient",
+          "writable": true
+        },
+        {
+          "name": "token_mint",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "token_program"
+        },
+        {
+          "name": "token_vault_pda",
+          "writable": true
+        },
+        {
+          "name": "system_program"
+        },
+        {
+          "name": "rent"
+        }
+      ],
+      "args": [
+        {
+          "name": "missionx_cid",
+          "type": {
+            "array": [
+              "u8",
+              65
+            ]
+          }
+        },
+        {
+          "name": "payout",
+          "type": "u64"
+        },
+        {
+          "name": "open_duration",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "moderate_initial",
+      "discriminator": [
+        118,
+        163,
+        81,
+        185,
+        109,
+        195,
+        251,
+        219
+      ],
+      "accounts": [
+        {
+          "name": "moderator",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config"
+        },
+        {
+          "name": "missionx_state",
+          "writable": true
+        },
+        {
+          "name": "fee_recipient",
+          "writable": true
+        },
+        {
+          "name": "missionx_creator",
+          "writable": true
+        },
+        {
+          "name": "moderator_config"
+        },
+        {
+          "name": "token_mint"
+        },
+        {
+          "name": "system_program"
+        }
+      ],
+      "args": [
+        {
+          "name": "block",
+          "type": "bool"
+        }
+      ]
+    },
+    {
+      "name": "ban_active",
+      "discriminator": [
+        137,
+        37,
+        33,
+        26,
+        186,
+        65,
+        214,
+        202
+      ],
+      "accounts": [
+        {
+          "name": "moderator",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config"
+        },
+        {
+          "name": "missionx_state",
+          "writable": true
+        },
+        {
+          "name": "fee_recipient",
+          "writable": true
+        },
+        {
+          "name": "missionx_creator",
+          "writable": true
+        },
+        {
+          "name": "moderator_config"
+        },
+        {
+          "name": "token_mint"
+        },
+        {
+          "name": "system_program"
+        }
+      ],
+      "args": [
+        {
+          "name": "ban_sell",
+          "type": "bool"
+        }
+      ]
+    },
+    {
+      "name": "unban_active",
+      "discriminator": [
+        235,
+        166,
+        15,
+        68,
+        93,
+        178,
+        182,
+        128
+      ],
+      "accounts": [
+        {
+          "name": "moderator",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config"
+        },
+        {
+          "name": "missionx_state",
+          "writable": true
+        },
+        {
+          "name": "fee_recipient",
+          "writable": true
+        },
+        {
+          "name": "missionx_creator",
+          "writable": true
+        },
+        {
+          "name": "moderator_config"
+        },
+        {
+          "name": "token_mint"
+        },
+        {
+          "name": "system_program"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "switch_ban_to_failed",
+      "discriminator": [
+        79,
+        237,
+        62,
+        69,
+        112,
+        40,
+        185,
+        54
+      ],
+      "accounts": [
+        {
+          "name": "moderator",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config"
+        },
+        {
+          "name": "missionx_state",
+          "writable": true
+        },
+        {
+          "name": "fee_recipient",
+          "writable": true
+        },
+        {
+          "name": "missionx_creator",
+          "writable": true
+        },
+        {
+          "name": "moderator_config"
+        },
+        {
+          "name": "token_mint"
+        },
+        {
+          "name": "system_program"
+        }
+      ],
+      "args": [
+        {
+          "name": "immediate",
+          "type": "bool"
+        }
+      ]
+    },
+    {
+      "name": "accept_missionx",
+      "discriminator": [
+        64,
+        52,
+        70,
+        60,
+        50,
+        239,
+        87,
+        176
+      ],
+      "accounts": [
+        {
+          "name": "player",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config"
+        },
+        {
+          "name": "missionx_state",
+          "writable": true
+        },
+        {
+          "name": "missionx_creator",
+          "writable": true
+        },
+        {
+          "name": "token_mint"
+        },
+        {
+          "name": "system_program"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "accept_missionx_multi",
+      "discriminator": [
+        127,
+        156,
+        247,
+        183,
+        57,
+        204,
+        233,
+        35
+      ],
+      "accounts": [
+        {
+          "name": "player",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config"
+        },
+        {
+          "name": "missionx_state",
+          "writable": true
+        },
+        {
+          "name": "missionx_creator",
+          "writable": true
+        },
+        {
+          "name": "token_mint"
+        },
+        {
+          "name": "system_program"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "complete_missionx",
+      "discriminator": [
+        209,
+        153,
+        231,
+        179,
+        86,
+        255,
+        246,
+        8
+      ],
+      "accounts": [
+        {
+          "name": "moderator",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config"
+        },
+        {
+          "name": "missionx_state",
+          "writable": true
+        },
+        {
+          "name": "missionx_creator",
+          "writable": true
+        },
+        {
+          "name": "player",
+          "writable": true
+        },
+        {
+          "name": "fee_recipient",
+          "writable": true
+        },
+        {
+          "name": "moderator_config",
+          "optional": true
+        },
+        {
+          "name": "token_mint"
+        },
+        {
+          "name": "token_program"
+        },
+        {
+          "name": "token_vault_pda",
+          "writable": true
+        },
+        {
+          "name": "creator_ata",
+          "writable": true
+        },
+        {
+          "name": "player_ata",
+          "writable": true
+        },
+        {
+          "name": "system_program"
+        }
+      ],
+      "args": [
+        {
+          "name": "is_successful",
+          "type": "bool"
+        }
+      ]
+    },
+    {
+      "name": "buy",
+      "discriminator": [
+        102,
+        6,
+        61,
+        18,
+        1,
+        218,
+        235,
+        234
+      ],
+      "accounts": [
+        {
+          "name": "user",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config"
+        },
+        {
+          "name": "missionx_state",
+          "writable": true
+        },
+        {
+          "name": "fee_recipient",
+          "writable": true
+        },
+        {
+          "name": "token_mint",
+          "writable": true
+        },
+        {
+          "name": "token_program"
+        },
+        {
+          "name": "token_vault_pda",
+          "writable": true
+        },
+        {
+          "name": "user_ata",
+          "writable": true
+        },
+        {
+          "name": "system_program"
+        }
+      ],
+      "args": [
+        {
+          "name": "buy_amount",
+          "type": "u64"
+        },
+        {
+          "name": "pay_cap",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "sell",
+      "discriminator": [
+        51,
+        230,
+        133,
+        164,
+        1,
+        127,
+        131,
+        173
+      ],
+      "accounts": [
+        {
+          "name": "user",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config"
+        },
+        {
+          "name": "missionx_state",
+          "writable": true
+        },
+        {
+          "name": "fee_recipient",
+          "writable": true
+        },
+        {
+          "name": "token_mint",
+          "writable": true
+        },
+        {
+          "name": "token_program"
+        },
+        {
+          "name": "token_vault_pda",
+          "writable": true
+        },
+        {
+          "name": "user_ata",
+          "writable": true
+        }
+      ],
+      "args": [
+        {
+          "name": "sell_amount",
+          "type": "u64"
+        },
+        {
+          "name": "min_out",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "migrate",
+      "discriminator": [
+        155,
+        234,
+        231,
+        146,
+        236,
+        158,
+        162,
+        30
+      ],
+      "accounts": [
+        {
+          "name": "executor",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config"
+        },
+        {
+          "name": "missionx_state",
+          "writable": true
+        },
+        {
+          "name": "fee_recipient",
+          "writable": true
+        },
+        {
+          "name": "player",
+          "writable": true
+        },
+        {
+          "name": "token_mint",
+          "writable": true
+        },
+        {
+          "name": "token_program"
+        },
+        {
+          "name": "token_vault_pda",
+          "writable": true
+        },
+        {
+          "name": "executor_ata",
+          "writable": true
+        },
+        {
+          "name": "creator_ata",
+          "writable": true
+        },
+        {
+          "name": "player_ata",
+          "writable": true
+        },
+        {
+          "name": "fee_recipient_ata",
+          "writable": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "fail_missionx",
+      "discriminator": [
+        172,
+        89,
+        190,
+        199,
+        28,
+        194,
+        10,
+        206
+      ],
+      "accounts": [
+        {
+          "name": "creator",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config"
+        },
+        {
+          "name": "missionx_state",
+          "writable": true
+        },
+        {
+          "name": "token_mint"
+        },
+        {
+          "name": "fee_recipient",
+          "writable": true
+        },
+        {
+          "name": "system_program"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "fail_missionx_by_time",
+      "discriminator": [
+        194,
+        49,
+        217,
+        235,
+        137,
+        171,
+        88,
+        212
+      ],
+      "accounts": [
+        {
+          "name": "user",
+          "signer": true
+        },
+        {
+          "name": "config"
+        },
+        {
+          "name": "missionx_state",
+          "writable": true
+        },
+        {
+          "name": "token_mint"
+        },
+        {
+          "name": "fee_recipient",
+          "writable": true
+        },
+        {
+          "name": "creator",
+          "writable": true
+        },
+        {
+          "name": "system_program"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "withdraw_from_missionx",
+      "discriminator": [
+        24,
+        131,
+        94,
+        155,
+        12,
+        113,
+        95,
+        56
+      ],
+      "accounts": [
+        {
+          "name": "owner",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config"
+        },
+        {
+          "name": "token_mint",
+          "writable": true
+        },
+        {
+          "name": "missionx_state",
+          "writable": true
+        },
+        {
+          "name": "token_vault_pda",
+          "writable": true
+        },
+        {
+          "name": "owner_ata",
+          "writable": true
+        },
+        {
+          "name": "token_program"
+        },
+        {
+          "name": "system_program"
+        },
+        {
+          "name": "rent"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "set_debug_duration",
+      "discriminator": [
+        31,
+        77,
+        134,
+        91,
+        162,
+        72,
+        171,
+        68
+      ],
+      "accounts": [
+        {
+          "name": "owner",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config"
+        },
+        {
+          "name": "missionx_state",
+          "writable": true
+        },
+        {
+          "name": "token_mint"
+        }
+      ],
+      "args": [
+        {
+          "name": "open_duration",
+          "type": {
+            "option": "u64"
+          }
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "Configuration",
+      "discriminator": [
+        192,
+        79,
+        172,
+        30,
+        21,
+        173,
+        25,
+        43
+      ]
+    },
+    {
+      "name": "Missionx",
+      "discriminator": [
+        145,
+        172,
+        239,
+        218,
+        174,
+        230,
+        85,
+        252
+      ]
+    },
+    {
+      "name": "ModeratorState",
+      "discriminator": [
+        221,
+        176,
+        233,
+        238,
+        167,
+        113,
+        102,
+        128
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "Configuration",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "initialized",
+            "type": "bool"
+          },
+          {
+            "name": "owner",
+            "type": "pubkey"
+          },
+          {
+            "name": "is_enabled",
+            "type": "bool"
+          },
+          {
+            "name": "missionx_payout_min",
+            "type": "u64"
+          },
+          {
+            "name": "missionx_payout_max",
+            "type": "u64"
+          },
+          {
+            "name": "creation_fee",
+            "type": "u64"
+          },
+          {
+            "name": "fee_recipient",
+            "type": "pubkey"
+          },
+          {
+            "name": "token_program",
+            "type": "pubkey"
+          },
+          {
+            "name": "v0",
+            "type": "u64"
+          },
+          {
+            "name": "v1",
+            "type": "u64"
+          },
+          {
+            "name": "token_player_payout",
+            "type": "u64"
+          },
+          {
+            "name": "token_creator_payout",
+            "type": "u64"
+          },
+          {
+            "name": "metadata_authority",
+            "type": {
+              "option": "pubkey"
+            }
+          },
+          {
+            "name": "migration_threshold",
+            "type": "u64"
+          },
+          {
+            "name": "migration_fee",
+            "type": "u64"
+          },
+          {
+            "name": "executor",
+            "type": "pubkey"
+          },
+          {
+            "name": "ipns_root",
+            "type": {
+              "array": [
+                "u8",
+                65
+              ]
+            }
+          },
+          {
+            "name": "fail_grace_period",
+            "type": "u64"
+          },
+          {
+            "name": "fail_fee",
+            "type": "u64"
+          },
+          {
+            "name": "trade_fee_bps",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Missionx",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "creator",
+            "type": "pubkey"
+          },
+          {
+            "name": "payout_amount",
+            "type": "u64"
+          },
+          {
+            "name": "missionx_status",
+            "type": {
+              "defined": {
+                "name": "MissionxStatus"
+              }
+            }
+          },
+          {
+            "name": "trade_status",
+            "type": {
+              "defined": {
+                "name": "MissionxTradeStatus"
+              }
+            }
+          },
+          {
+            "name": "token_program",
+            "type": "pubkey"
+          },
+          {
+            "name": "created_at",
+            "type": "u64"
+          },
+          {
+            "name": "is_blocked",
+            "type": "bool"
+          },
+          {
+            "name": "missionx_cid",
+            "type": {
+              "array": [
+                "u8",
+                65
+              ]
+            }
+          },
+          {
+            "name": "token_mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "v0",
+            "type": "u64"
+          },
+          {
+            "name": "v1",
+            "type": "u64"
+          },
+          {
+            "name": "reserve0",
+            "type": "u64"
+          },
+          {
+            "name": "reserve1",
+            "type": "u64"
+          },
+          {
+            "name": "submitters",
+            "type": {
+              "array": [
+                {
+                  "option": "pubkey"
+                },
+                3
+              ]
+            }
+          },
+          {
+            "name": "token_player_payout",
+            "type": "u64"
+          },
+          {
+            "name": "token_creator_payout",
+            "type": "u64"
+          },
+          {
+            "name": "migration_threshold",
+            "type": "u64"
+          },
+          {
+            "name": "migration_fee",
+            "type": "u64"
+          },
+          {
+            "name": "open_timestamp",
+            "type": "u64"
+          },
+          {
+            "name": "success_time",
+            "type": "u64"
+          },
+          {
+            "name": "fail_ts",
+            "type": {
+              "option": "u64"
+            }
+          },
+          {
+            "name": "old_trade_status",
+            "type": {
+              "option": {
+                "defined": {
+                  "name": "MissionxTradeStatus"
+                }
+              }
+            }
+          },
+          {
+            "name": "open_duration",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "MissionxAccepted",
+      "type": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "pubkey"
+          },
+          {
+            "name": "player",
+            "type": "pubkey"
+          }
+        ],
+        "kind": "struct"
+      }
+    },
+    {
+      "name": "MissionxBan",
+      "type": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "pubkey"
+          },
+          {
+            "name": "moderator",
+            "type": "pubkey"
+          },
+          {
+            "name": "new_status",
+            "type": {
+              "defined": {
+                "name": "MissionxStatus"
+              }
+            }
+          },
+          {
+            "name": "new_trade_status",
+            "type": {
+              "defined": {
+                "name": "MissionxTradeStatus"
+              }
+            }
+          },
+          {
+            "name": "is_ban",
+            "type": "bool"
+          },
+          {
+            "name": "ban_sell",
+            "type": "bool"
+          }
+        ],
+        "kind": "struct"
+      }
+    },
+    {
+      "name": "MissionxBanFailed",
+      "type": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "pubkey"
+          },
+          {
+            "name": "moderator",
+            "type": "pubkey"
+          },
+          {
+            "name": "immediate",
+            "type": "bool"
+          }
+        ],
+        "kind": "struct"
+      }
+    },
+    {
+      "name": "MissionxCompleted",
+      "type": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "pubkey"
+          },
+          {
+            "name": "player",
+            "type": "pubkey"
+          }
+        ],
+        "kind": "struct"
+      }
+    },
+    {
+      "name": "MissionxCreated",
+      "type": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "pubkey"
+          },
+          {
+            "name": "creator",
+            "type": "pubkey"
+          },
+          {
+            "name": "payout",
+            "type": "u64"
+          },
+          {
+            "name": "timestamp",
+            "type": "u64"
+          }
+        ],
+        "kind": "struct"
+      }
+    },
+    {
+      "name": "MissionxFailed",
+      "type": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "pubkey"
+          },
+          {
+            "name": "fail_ts",
+            "type": "u64"
+          },
+          {
+            "name": "by_creator",
+            "type": "bool"
+          }
+        ],
+        "kind": "struct"
+      }
+    },
+    {
+      "name": "MissionxMigrated",
+      "type": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "pubkey"
+          }
+        ],
+        "kind": "struct"
+      }
+    },
+    {
+      "name": "MissionxMigrationRequired",
+      "type": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "pubkey"
+          }
+        ],
+        "kind": "struct"
+      }
+    },
+    {
+      "name": "MissionxModerated",
+      "type": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "pubkey"
+          },
+          {
+            "name": "moderator",
+            "type": "pubkey"
+          },
+          {
+            "name": "new_status",
+            "type": {
+              "defined": {
+                "name": "MissionxStatus"
+              }
+            }
+          },
+          {
+            "name": "is_block",
+            "type": "bool"
+          }
+        ],
+        "kind": "struct"
+      }
+    },
+    {
+      "name": "MissionxPlayerFailed",
+      "type": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "pubkey"
+          },
+          {
+            "name": "player",
+            "type": "pubkey"
+          },
+          {
+            "name": "missionx_state",
+            "type": {
+              "defined": {
+                "name": "MissionxStatus"
+              }
+            }
+          }
+        ],
+        "kind": "struct"
+      }
+    },
+    {
+      "name": "MissionxStatus",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Unverified"
+          },
+          {
+            "name": "Censored"
+          },
+          {
+            "name": "Open"
+          },
+          {
+            "name": "Accepted"
+          },
+          {
+            "name": "Completed"
+          },
+          {
+            "name": "Failed"
+          },
+          {
+            "name": "Withdrawn"
+          }
+        ]
+      }
+    },
+    {
+      "name": "MissionxTrade",
+      "type": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "pubkey"
+          },
+          {
+            "name": "user",
+            "type": "pubkey"
+          },
+          {
+            "name": "sol_amount",
+            "type": "u64"
+          },
+          {
+            "name": "tkn_amount",
+            "type": "u64"
+          },
+          {
+            "name": "fee",
+            "type": "u64"
+          },
+          {
+            "name": "is_buy",
+            "type": "bool"
+          }
+        ],
+        "kind": "struct"
+      }
+    },
+    {
+      "name": "MissionxTradeStatus",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Closed"
+          },
+          {
+            "name": "Open"
+          },
+          {
+            "name": "MigrationRequired"
+          },
+          {
+            "name": "Migrated"
+          },
+          {
+            "name": "Banned"
+          },
+          {
+            "name": "Withdrawn"
+          }
+        ]
+      }
+    },
+    {
+      "name": "MissionxWithdraw",
+      "type": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "pubkey"
+          }
+        ],
+        "kind": "struct"
+      }
+    },
+    {
+      "name": "ModeratorState",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "is_enabled",
+            "type": "bool"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ModeratorUpdate",
+      "type": {
+        "fields": [
+          {
+            "name": "moderator",
+            "type": "pubkey"
+          },
+          {
+            "name": "enabled",
+            "type": "bool"
+          }
+        ],
+        "kind": "struct"
+      }
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "AlreadyInitialized",
+      "msg": "Missionx program already initilaized"
+    },
+    {
+      "code": 6001,
+      "name": "NotInitialized",
+      "msg": "Missionx program not yet initialized"
+    },
+    {
+      "code": 6002,
+      "name": "NotEnabled",
+      "msg": "Missionx program disabled"
+    },
+    {
+      "code": 6003,
+      "name": "UnsupportedOperation",
+      "msg": "This operation unsuported"
+    },
+    {
+      "code": 6004,
+      "name": "WrongMissionxSatus",
+      "msg": "Missionx is in unexpected state"
+    },
+    {
+      "code": 6005,
+      "name": "ModeratorIsDisabled",
+      "msg": "Moderator is not allowed"
+    },
+    {
+      "code": 6006,
+      "name": "SlippageLimit",
+      "msg": "Price deriviation too big"
+    },
+    {
+      "code": 6007,
+      "name": "MissionxNotTradable",
+      "msg": "Missionx is not in tradable state"
+    },
+    {
+      "code": 6008,
+      "name": "MissionxNotMigrationReady",
+      "msg": "Missionx is not yet reached migration or already migrated"
+    },
+    {
+      "code": 6009,
+      "name": "FailedMissionxTradeGracePeriodExpired",
+      "msg": "Grace period of trading for failed missionx is expired"
+    },
+    {
+      "code": 6010,
+      "name": "MissionxBlocked",
+      "msg": "Missionx is blocked"
+    },
+    {
+      "code": 6011,
+      "name": "MissionxUnblocked",
+      "msg": "Missionx is not blocked"
+    },
+    {
+      "code": 6012,
+      "name": "MissionxTradeBannedNoRecovery",
+      "msg": "Missionx trade state is unrecoverable"
+    },
+    {
+      "code": 6013,
+      "name": "MathOverflow",
+      "msg": "Math error"
+    },
+    {
+      "code": 6014,
+      "name": "MissionxFailedByExpiration",
+      "msg": "Missionx has failed by time out"
+    },
+    {
+      "code": 6015,
+      "name": "MissionxNotFailedByExpiration",
+      "msg": "Missionx has not yet failed by time out"
+    },
+    {
+      "code": 6016,
+      "name": "TooManyPlayers",
+      "msg": "Missionx already has joined 3 players"
+    },
+    {
+      "code": 6017,
+      "name": "IncorrectMissionxPlayerAccount",
+      "msg": "Missionx player account is not matching any player"
+    },
+    {
+      "code": 6018,
+      "name": "MissionxPayoutTooSmall",
+      "msg": "Missionx payout too small"
+    },
+    {
+      "code": 6019,
+      "name": "MissionxPayoutTooBig",
+      "msg": "Missionx payout too big"
+    },
+    {
+      "code": 6020,
+      "name": "MissionxOpenDurationOutOfRange",
+      "msg": "Missionx open timeframe is too big"
+    },
+    {
+      "code": 6021,
+      "name": "MissionxPayoutMinLessMaxContraint",
+      "msg": "Missionx payout edges should follow min <= max"
+    },
+    {
+      "code": 6022,
+      "name": "IpnsContrain",
+      "msg": "Ipns reference must be equal to 65 bytes"
+    },
+    {
+      "code": 6023,
+      "name": "WithdrawIsNotAllowed",
+      "msg": "Withdraw constraints not satisfied"
+    }
+  ],
+  "events": [
+    {
+      "discriminator": [
+        249,
+        225,
+        173,
+        224,
+        58,
+        65,
+        79,
+        61
+      ],
+      "name": "MissionxAccepted"
+    },
+    {
+      "discriminator": [
+        191,
+        106,
+        230,
+        129,
+        174,
+        22,
+        142,
+        117
+      ],
+      "name": "MissionxBan"
+    },
+    {
+      "discriminator": [
+        164,
+        108,
+        209,
+        143,
+        10,
+        88,
+        82,
+        192
+      ],
+      "name": "MissionxBanFailed"
+    },
+    {
+      "discriminator": [
+        194,
+        246,
+        19,
+        117,
+        143,
+        208,
+        61,
+        85
+      ],
+      "name": "MissionxCompleted"
+    },
+    {
+      "discriminator": [
+        177,
+        163,
+        87,
+        130,
+        122,
+        116,
+        92,
+        240
+      ],
+      "name": "MissionxCreated"
+    },
+    {
+      "discriminator": [
+        40,
+        152,
+        172,
+        144,
+        198,
+        42,
+        76,
+        175
+      ],
+      "name": "MissionxFailed"
+    },
+    {
+      "discriminator": [
+        56,
+        125,
+        133,
+        249,
+        90,
+        147,
+        168,
+        129
+      ],
+      "name": "MissionxMigrated"
+    },
+    {
+      "discriminator": [
+        164,
+        185,
+        130,
+        106,
+        249,
+        54,
+        227,
+        102
+      ],
+      "name": "MissionxMigrationRequired"
+    },
+    {
+      "discriminator": [
+        199,
+        168,
+        46,
+        26,
+        48,
+        172,
+        104,
+        204
+      ],
+      "name": "MissionxModerated"
+    },
+    {
+      "discriminator": [
+        78,
+        235,
+        56,
+        240,
+        225,
+        247,
+        137,
+        52
+      ],
+      "name": "MissionxPlayerFailed"
+    },
+    {
+      "discriminator": [
+        210,
+        175,
+        163,
+        53,
+        194,
+        179,
+        243,
+        106
+      ],
+      "name": "MissionxTrade"
+    },
+    {
+      "discriminator": [
+        190,
+        22,
+        140,
+        85,
+        161,
+        113,
+        39,
+        170
+      ],
+      "name": "MissionxWithdraw"
+    },
+    {
+      "discriminator": [
+        203,
+        136,
+        233,
+        95,
+        215,
+        58,
+        108,
+        223
+      ],
+      "name": "ModeratorUpdate"
+    }
+  ]
+}

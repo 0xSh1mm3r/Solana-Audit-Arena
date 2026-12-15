@@ -1,0 +1,24 @@
+{
+  "name": "missionx-audit-poc",
+  "version": "0.1.0",
+  "private": true,
+  "description": "TypeScript PoCs for the MissionX security review (LiteSVM)",
+  "type": "module",
+  "scripts": {
+    "build": "./scripts/build.sh",
+    "test": "tsx --test tests/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@coral-xyz/anchor": "0.30.1",
+    "@solana/spl-token": "0.4.15",
+    "@solana/web3.js": "1.99.0",
+    "litesvm": "0.8.0"
+  },
+  "devDependencies": {
+    "@types/bn.js": "5.2.0",
+    "@types/node": "24.19.5",
+    "tsx": "4.23.16",
+    "typescript": "5.9.3"
+  }
+}
