@@ -22,7 +22,7 @@ import {
 } from "@solana/spl-token";
 import type { LiteSVM, TransactionMetadata } from "litesvm";
 import type { MissionxTokens } from "../idl/missionx_tokens.js";
-import { fundedKeypair, newSvm, send, sol } from "./svm.js";
+import { fundedKeypair, lamports, newSvm, send, sol, tokenBalance } from "./svm.js";
 
 const IDL_PATH = fileURLToPath(new URL("../idl/missionx_tokens.json", import.meta.url));
 const SO_PATH = fileURLToPath(new URL("../../../target/deploy/missionx_tokens.so", import.meta.url));
@@ -365,6 +365,52 @@ export async function sell(
   minOut: bigint = 0n,
 ): Promise<TransactionMetadata> {
   return send(env.svm, [await sellIx(env, mission, user.publicKey, amount, minOut)], [user]);
+}
+
+/** A funded trader whose ATA already exists, so balance diffs contain no ATA rent. */
+export function newTrader(env: Env, mint: PublicKey): Keypair {
+  const trader = fundedKeypair(env.svm);
+  send(env.svm, [createAtaIx(trader.publicKey, trader.publicKey, mint)], [trader]);
+  return trader;
+}
+
+/** State, reserves and balances relevant to a trade. */
+export function snapshot(env: Env, mission: Mission, trader: Keypair) {
+  const state = fetchMission(env, mission);
+  return {
+    state,
+    reserve0: big(state.reserve0),
+    reserve1: big(state.reserve1),
+    traderSol: lamports(env.svm, trader.publicKey),
+    traderTokens: tokenBalance(env.svm, ata(trader.publicKey, mission.mint)),
+    missionSol: lamports(env.svm, mission.state),
+    vaultTokens: tokenBalance(env.svm, mission.vault),
+    feeSol: lamports(env.svm, env.feeRecipient.publicKey),
+  };
+}
+
+/** Creates the ATAs migrate needs and returns the instruction. */
+export async function prepareMigrate(env: Env, mission: Mission & { player: Keypair }) {
+  const executor = env.executor.publicKey;
+  const owners = [executor, mission.creator.publicKey, mission.player.publicKey, env.feeRecipient.publicKey];
+  send(env.svm, owners.map((o) => createAtaIx(executor, o, mission.mint)), [env.executor]);
+  return env.program.methods
+    .migrate()
+    .accountsStrict({
+      executor,
+      config: env.config,
+      missionxState: mission.state,
+      feeRecipient: env.feeRecipient.publicKey,
+      player: mission.player.publicKey,
+      tokenMint: mission.mint,
+      tokenProgram: TOKEN_PROGRAM,
+      tokenVaultPda: mission.vault,
+      executorAta: ata(executor, mission.mint),
+      creatorAta: ata(mission.creator.publicKey, mission.mint),
+      playerAta: ata(mission.player.publicKey, mission.mint),
+      feeRecipientAta: ata(env.feeRecipient.publicKey, mission.mint),
+    })
+    .instruction();
 }
 
 // ---------------------------------------------------------------- bonding curve (mirrors src/utils.rs)

@@ -1,0 +1,114 @@
+diff --git a/MissionX/src/instructions/complete.rs b/MissionX/src/instructions/complete.rs
+index 1d5f0de..2a3e3dc 100644
+--- a/MissionX/src/instructions/complete.rs
++++ b/MissionX/src/instructions/complete.rs
+@@ -49,13 +49,13 @@ pub struct ConfirmAccounts<'info> {
+         seeds = [MISSIONX_MODERATOR, &moderator.key.to_bytes()],
+         bump
+     )]
+-    pub moderator_config: Option<Account<'info, ModeratorState>>,
++    pub moderator_config: Option<Box<Account<'info, ModeratorState>>>,
+ 
+ 
+     #[account(
+         address = missionx_state.token_mint
+     )]
+-    pub token_mint: InterfaceAccount<'info, token_interface::Mint>,
++    pub token_mint: Box<InterfaceAccount<'info, token_interface::Mint>>,
+ 
+     /// CHECK: not required
+     #[account(
+@@ -72,7 +72,7 @@ pub struct ConfirmAccounts<'info> {
+         token::mint = token_mint,
+         token::token_program = token_program
+     )]
+-    pub token_vault_pda: InterfaceAccount<'info, token_interface::TokenAccount>,
++    pub token_vault_pda: Box<InterfaceAccount<'info, token_interface::TokenAccount>>,
+ 
+     #[account(
+         mut,
+@@ -80,7 +80,7 @@ pub struct ConfirmAccounts<'info> {
+         associated_token::mint = token_mint,
+         associated_token::token_program = token_program
+     )]
+-    pub creator_ata: InterfaceAccount<'info, token_interface::TokenAccount>,
++    pub creator_ata: Box<InterfaceAccount<'info, token_interface::TokenAccount>>,
+ 
+     #[account(
+         mut,
+@@ -88,7 +88,7 @@ pub struct ConfirmAccounts<'info> {
+         associated_token::mint = token_mint,
+         associated_token::token_program = token_program
+     )]
+-    pub player_ata: InterfaceAccount<'info, token_interface::TokenAccount>,
++    pub player_ata: Box<InterfaceAccount<'info, token_interface::TokenAccount>>,
+ 
+     pub system_program: Program<'info, System>,
+ }
+diff --git a/MissionX/src/instructions/migrate.rs b/MissionX/src/instructions/migrate.rs
+index 0df3fb7..ef8926b 100644
+--- a/MissionX/src/instructions/migrate.rs
++++ b/MissionX/src/instructions/migrate.rs
+@@ -49,7 +49,7 @@ pub struct MigrateAccounts<'info> {
+         mut,
+         address = missionx_state.token_mint
+     )]
+-    pub token_mint: InterfaceAccount<'info, token_interface::Mint>,
++    pub token_mint: Box<InterfaceAccount<'info, token_interface::Mint>>,
+ 
+     /// CHECK: not required
+     #[account(
+@@ -66,7 +66,7 @@ pub struct MigrateAccounts<'info> {
+         token::mint = token_mint,
+         token::token_program = token_program
+     )]
+-    pub token_vault_pda: InterfaceAccount<'info, token_interface::TokenAccount>,
++    pub token_vault_pda: Box<InterfaceAccount<'info, token_interface::TokenAccount>>,
+ 
+     #[account(
+         mut,
+@@ -74,7 +74,7 @@ pub struct MigrateAccounts<'info> {
+         token::mint = token_mint,
+         token::token_program = token_program
+     )]
+-    pub executor_ata: InterfaceAccount<'info, token_interface::TokenAccount>,
++    pub executor_ata: Box<InterfaceAccount<'info, token_interface::TokenAccount>>,
+ 
+     #[account(
+         mut,
+@@ -82,7 +82,7 @@ pub struct MigrateAccounts<'info> {
+         associated_token::mint = token_mint,
+         associated_token::token_program = token_program
+     )]
+-    pub creator_ata: InterfaceAccount<'info, token_interface::TokenAccount>,
++    pub creator_ata: Box<InterfaceAccount<'info, token_interface::TokenAccount>>,
+ 
+     #[account(
+         mut,
+@@ -90,7 +90,7 @@ pub struct MigrateAccounts<'info> {
+         associated_token::mint = token_mint,
+         associated_token::token_program = token_program
+     )]
+-    pub player_ata: InterfaceAccount<'info, token_interface::TokenAccount>,
++    pub player_ata: Box<InterfaceAccount<'info, token_interface::TokenAccount>>,
+ 
+     #[account(
+         mut,
+@@ -98,7 +98,7 @@ pub struct MigrateAccounts<'info> {
+         associated_token::mint = token_mint,
+         associated_token::token_program = token_program
+     )]
+-    pub fee_recipient_ata: InterfaceAccount<'info, token_interface::TokenAccount>,
++    pub fee_recipient_ata: Box<InterfaceAccount<'info, token_interface::TokenAccount>>,
+ }
+ 
+ pub fn migrate(ctx: Context<MigrateAccounts>) -> Result<()> {
+@@ -118,7 +118,7 @@ pub fn migrate(ctx: Context<MigrateAccounts>) -> Result<()> {
+                     player == ctx.accounts.player.key(),
+                     MissionxErrors::IncorrectMissionxPlayerAccount
+                 );
+-                Some(&ctx.accounts.player_ata)
++                Some(&*ctx.accounts.player_ata)
+             } else {
+                 None
+             }

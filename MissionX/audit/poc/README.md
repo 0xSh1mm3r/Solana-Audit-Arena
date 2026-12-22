@@ -1,7 +1,7 @@
 # MissionX — security review
 
-- [`SECURITY_REPORT.md`](SECURITY_REPORT.md): findings
-- [`poc/`](poc/): TypeScript proofs of concept running against the compiled program in [LiteSVM](https://github.com/LiteSVM/litesvm)
+- [`SECURITY_REPORT.md`](../SECURITY_REPORT.md): findings
+- this folder: TypeScript proofs of concept running against the compiled program in [LiteSVM](https://github.com/LiteSVM/litesvm)
 
 ## Running the PoCs
 
