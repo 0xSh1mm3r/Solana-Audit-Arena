@@ -1,4 +1,6 @@
 [toolchain]
+anchor_version = "0.30.1"
+solana_version = "3.1.10"
 
 [features]
 resolution = true
@@ -16,3 +18,8 @@ wallet = "~/.config/solana/id.json"
 
 [scripts]
 test = "yarn run ts-mocha -p ./tsconfig.json -t 1000000 tests/**/*.ts"
+
+# Metaplex Token Metadata, needed by init_token (downloaded by `make test`)
+[[test.genesis]]
+address = "metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s"
+program = "tests/fixtures/metadata.so"

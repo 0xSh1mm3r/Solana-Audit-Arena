@@ -1,6 +1,6 @@
 import * as anchor from '@coral-xyz/anchor';
 import { Program } from '@coral-xyz/anchor';
-import { Tokens } from '../target/types/tokens';
+import { Zenon } from '../target/types/zenon';
 import { assert } from 'chai';
 import { TransactionInstruction } from '@solana/web3.js';
 
@@ -20,7 +20,7 @@ describe('Complete bonding curve', async () => {
   anchor.setProvider(provider);
 
   const trader = (provider.wallet as anchor.Wallet).payer;
-  const program = anchor.workspace.Tokens as Program<Tokens>;
+  const program = anchor.workspace.Zenon as Program<Zenon>;
 
   it('Should withdraw reserves', async () => {
     const ctx = await initializeRandomToken(

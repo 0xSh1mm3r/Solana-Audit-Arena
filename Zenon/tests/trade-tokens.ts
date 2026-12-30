@@ -1,6 +1,6 @@
 import * as anchor from '@coral-xyz/anchor';
 import { Program } from '@coral-xyz/anchor';
-import { Tokens } from '../target/types/tokens';
+import { Zenon } from '../target/types/zenon';
 import { Keypair } from '@solana/web3.js';
 import { assert } from 'chai';
 
@@ -19,7 +19,7 @@ describe('Trade Tokens', async () => {
   anchor.setProvider(provider);
 
   const trader = (provider.wallet as anchor.Wallet).payer;
-  const program = anchor.workspace.Tokens as Program<Tokens>;
+  const program = anchor.workspace.Zenon as Program<Zenon>;
   console.log(`1st trader: ${trader.publicKey}`);
 
   it('Buy and sell tokens', async () => {

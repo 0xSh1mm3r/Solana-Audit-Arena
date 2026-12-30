@@ -1,0 +1,33 @@
+diff --git a/Zenon/programs/zenon/src/instructions/init_token.rs b/Zenon/programs/zenon/src/instructions/init_token.rs
+index ce58523..e4cd303 100644
+--- a/Zenon/programs/zenon/src/instructions/init_token.rs
++++ b/Zenon/programs/zenon/src/instructions/init_token.rs
+@@ -109,7 +109,7 @@ pub struct InitializeAndMint<'info> {
+         mint::decimals = params.decimals,
+         mint::authority = payer,
+     )]
+-    pub mint: Account<'info, Mint>,
++    pub mint: Box<Account<'info, Mint>>,
+     #[account(
+         init,
+         seeds = [b"bonding_curve".as_ref(), mint.key().as_ref()],
+@@ -117,8 +117,8 @@ pub struct InitializeAndMint<'info> {
+         payer = payer,
+         space = size_of::<BondingCurve>() + 8,
+     )]
+-    pub bonding_curve: Account<'info, BondingCurve>,
+-    pub market: Account<'info, Market>,
++    pub bonding_curve: Box<Account<'info, BondingCurve>>,
++    pub market: Box<Account<'info, Market>>,
+     #[account(mut)]
+     pub payer: Signer<'info>,
+     #[account(
+@@ -127,7 +127,7 @@ pub struct InitializeAndMint<'info> {
+         associated_token::mint = mint,
+         associated_token::authority = bonding_curve,
+      )]
+-    pub bonding_curve_ata: Account<'info, TokenAccount>,
++    pub bonding_curve_ata: Box<Account<'info, TokenAccount>>,
+     /// CHECK: New Metaplex Account being created
+     #[account(mut)]
+     pub metadata: UncheckedAccount<'info>,

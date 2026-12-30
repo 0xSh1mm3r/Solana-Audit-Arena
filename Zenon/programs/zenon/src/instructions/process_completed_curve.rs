@@ -68,6 +68,7 @@ pub fn process_completed_curve(
         .to_account_info()
         .try_borrow_mut_lamports()? += lp_sol_amount;
     **escape_fee_recipient.try_borrow_mut_lamports()? += escape_fee_sol_amount;
+   
     Ok(())
 }
 

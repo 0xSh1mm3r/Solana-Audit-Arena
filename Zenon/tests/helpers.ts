@@ -2,7 +2,7 @@ import * as anchor from '@coral-xyz/anchor';
 import { TransactionInstruction } from '@solana/web3.js';
 import { Keypair } from '@solana/web3.js';
 import { Program } from '@coral-xyz/anchor';
-import { Tokens } from '../target/types/tokens';
+import { Zenon } from '../target/types/zenon';
 import { PublicKey } from '@solana/web3.js';
 import { Buffer } from 'buffer';
 import { getAccount, getAssociatedTokenAddressSync } from '@solana/spl-token';
@@ -56,7 +56,7 @@ export const MARKET_CONFIG_2 = {
 };
 
 export const MOCK_TOKEN_METADATA_10_000: Parameters<
-  Program<Tokens>['methods']['initToken']
+  Program<Zenon>['methods']['initToken']
 >[0] = {
   decimals: 6,
   name: 'Test Token',
@@ -72,10 +72,10 @@ export function sleep(ms: number) {
 }
 
 export const createMarket = async (
-  program: Program<Tokens>,
+  program: Program<Zenon>,
   payer: anchor.web3.Keypair,
   version: number,
-  market: Parameters<Program<Tokens>['methods']['initializeMarket']>[1]
+  market: Parameters<Program<Zenon>['methods']['initializeMarket']>[1]
 ) => {
   const buf = Buffer.alloc(2);
   buf.writeUInt16LE(version);
@@ -124,9 +124,9 @@ export type GeneratedTokenContext = Awaited<
   Promise<ReturnType<typeof initializeRandomToken>>
 >;
 export const initializeRandomToken = async (
-  program: Program<Tokens>,
+  program: Program<Zenon>,
   payer: anchor.web3.Keypair,
-  metadata: Parameters<Program<Tokens>['methods']['initToken']>[0]
+  metadata: Parameters<Program<Zenon>['methods']['initToken']>[0]
 ) => {
   const { marketData, marketVersion } = generateRandomMarketData();
   const { marketPda, marketBump } = await createMarket(
@@ -206,7 +206,7 @@ export const tradeAndAssert = async (
   const { mint, bondingCurvePda, bondingCurveAta, marketData, marketVersion } =
     ctx;
   const { tradingFeeTreasury, tradingFeeBps } = marketData;
-  const program = anchor.workspace.Tokens as Program<Tokens>;
+  const program = anchor.workspace.Zenon as Program<Zenon>;
   const bondingCurveSolBalanceBefore = await provider.connection.getBalance(
     bondingCurvePda
   );
@@ -400,7 +400,7 @@ export const withAtaInitInstruction = async (
   authority = payer.publicKey,
   preInstructions: Array<TransactionInstruction> = []
 ) => {
-  const program = anchor.workspace.Tokens as Program<Tokens>;
+  const program = anchor.workspace.Zenon as Program<Zenon>;
   const ata = getAssociatedTokenAddressSync(mint, authority, true);
   // TODO: check if it is already initialized
   const account = await provider.connection.getAccountInfo(ata);

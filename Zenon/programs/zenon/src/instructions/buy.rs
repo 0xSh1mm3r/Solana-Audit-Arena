@@ -55,6 +55,7 @@ pub fn buy_tokens(
         .real_sol_reserves
         .checked_add(new_sol_amount)
         .unwrap();
+   
     bonding_curve.virtual_token_reserves = bonding_curve
         .virtual_token_reserves
         .checked_sub(token_amount)

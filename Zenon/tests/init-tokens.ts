@@ -1,6 +1,6 @@
 import * as anchor from '@coral-xyz/anchor';
 import { Program } from '@coral-xyz/anchor';
-import { Tokens } from '../target/types/tokens';
+import { Zenon } from '../target/types/zenon';
 import { deserializeMetadata } from '@metaplex-foundation/mpl-token-metadata';
 import { getMint, getAccount } from '@solana/spl-token';
 import { assert } from 'chai';
@@ -12,7 +12,7 @@ describe('Token Initialization', async () => {
   anchor.setProvider(provider);
 
   const payer = (provider.wallet as anchor.Wallet).payer;
-  const program = anchor.workspace.Tokens as Program<Tokens>;
+  const program = anchor.workspace.Zenon as Program<Zenon>;
 
   it('should initialize the token', async () => {
     const {
